@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>💌 Rohini & Dheeraj · Engagement</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #e7dbd0 0%, #d6c7bc 100%);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* floating background blobs */
+    .bg-ornament {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-ornament span {
+      position: absolute;
+      display: block;
+      background: rgba(200, 160, 140, 0.05);
+      border-radius: 50%;
+      animation: floatBlob 24s infinite alternate;
+    }
+    .bg-ornament span:nth-child(1) { width: 500px; height: 500px; top: -100px; left: -80px; background: radial-gradient(circle at 30% 30%, rgba(210, 170, 150, 0.1), transparent 70%); }
+    .bg-ornament span:nth-child(2) { width: 400px; height: 400px; bottom: -60px; right: -40px; background: radial-gradient(circle at 70% 60%, rgba(180, 140, 120, 0.08), transparent 70%); animation-duration: 28s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, 35px) scale(1.08); }
+    }
+
+    /* floating hearts (background) */
+    .floating-bg-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .floating-bg-hearts i {
+      position: absolute;
+      color: rgba(200, 130, 110, 0.12);
+      font-size: 24px;
+      animation: floatHeart 18s infinite ease-in-out;
+      bottom: -50px;
+    }
+    .floating-bg-hearts i:nth-child(1) { left: 5%; animation-duration: 22s; font-size: 30px; }
+    .floating-bg-hearts i:nth-child(2) { left: 15%; animation-duration: 25s; animation-delay: 3s; font-size: 20px; }
+    .floating-bg-hearts i:nth-child(3) { left: 30%; animation-duration: 20s; animation-delay: 7s; }
+    .floating-bg-hearts i:nth-child(4) { left: 45%; animation-duration: 28s; animation-delay: 2s; font-size: 28px; }
+    .floating-bg-hearts i:nth-child(5) { left: 60%; animation-duration: 19s; animation-delay: 5s; }
+    .floating-bg-hearts i:nth-child(6) { left: 75%; animation-duration: 24s; animation-delay: 9s; font-size: 22px; }
+    .floating-bg-hearts i:nth-child(7) { left: 85%; animation-duration: 21s; animation-delay: 1s; }
+    .floating-bg-hearts i:nth-child(8) { left: 95%; animation-duration: 26s; animation-delay: 6s; font-size: 18px; }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+    }
+
+    /* ---------- ENVELOPE CONTAINER ---------- */
+    .envelope-wrapper {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 880px;
+      perspective: 2000px;
+    }
+
+    /* The clickable envelope */
+    .envelope {
+      background: #f3e9e0;
+      width: 100%;
+      border-radius: 28px 28px 20px 20px;
+      box-shadow: 0 30px 40px -10px rgba(60, 40, 30, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1px solid #dccfc4;
+      position: relative;
+      overflow: hidden;
+    }
+    .envelope:hover {
+      box-shadow: 0 35px 50px -12px rgba(80, 50, 30, 0.25);
+      transform: scale(1.002);
+    }
+
+    /* envelope flap */
+    .envelope-flap {
+      background: #e8d9ce;
+      padding: 18px 20px 14px;
+      border-bottom: 2px dashed #c8b2a2;
+      position: relative;
+    }
+    .flap-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+    }
+    .to-from {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: #5e4438;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+    .to-from i { margin-right: 6px; font-size: 18px; }
+    .stamp {
+      font-size: 13px;
+      color: #9a7b6b;
+      border: 1.5px solid #bdaa9c;
+      padding: 5px 12px;
+      border-radius: 40px;
+      background: rgba(255, 240, 230, 0.5);
+      backdrop-filter: blur(4px);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    /* HEART SEAL */
+    .heart-seal {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 72px;
+      background: #c2574a;
+      border-radius: 50% 50% 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 14px rgba(160, 70, 50, 0.25), inset 0 -2px 4px rgba(0,0,0,0.05);
+      border: 3px solid #f1e1d6;
+      cursor: pointer;
+      transition: 0.25s;
+      z-index: 30;
+      clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 50% 80%, 15% 100%);
+      animation: sealPulse 2.2s infinite;
+    }
+    .heart-seal::before,
+    .heart-seal::after {
+      content: "";
+      position: absolute;
+      width: 32px;
+      height: 50px;
+      background: #c2574a;
+      border-radius: 30px 30px 0 0;
+      top: -20px;
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.05);
+      border: 3px solid #f1e1d6;
+      border-bottom: none;
+    }
+    .heart-seal::before { left: 2px; transform: rotate(-42deg); }
+    .heart-seal::after { right: 2px; transform: rotate(42deg); }
+    .heart-seal i {
+      position: relative;
+      z-index: 5;
+      color: #ffece3;
+      font-size: 30px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+      margin-top: -12px;
+      animation: heartBeatIcon 1.8s infinite;
+    }
+    @keyframes sealPulse {
+      0%,100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.04); }
+    }
+    @keyframes heartBeatIcon {
+      0%,100% { transform: scale(1); }
+      25% { transform: scale(1.15); }
+      50% { transform: scale(1); }
+    }
+    .heart-seal:hover { transform: translateX(-50%) scale(1.08); background: #b84c40; }
+    /* envelope body */
+    .envelope-body {
+      padding: 28px 20px 24px;
+      text-align: center;
+    }
+    .preview-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      font-weight: 600;
+      color: #3f2e26;
+      margin-bottom: 8px;
+    }
+    .preview-hint {
+      font-size: 15px;
+      letter-spacing: 5px;
+      color: #a58372;
+      text-transform: uppercase;
+      margin: 14px 0 6px;
+    }
+    .click-instruction {
+      margin-top: 14px;
+      font-size: 15px;
+      color: #7d6456;
+      font-style: italic;
+      white-space: nowrap;
+    }
+    .click-instruction i { margin: 0 5px; }
+
+    /* ---------- INVITATION CARD ---------- */
+    .invitation-card {
+      position: relative;
+      z-index: 10;
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 250, 245, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 56px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+      padding: 36px 28px 44px;
+      transition: all 0.5s;
+      animation: cardAppear 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      display: none;
+    }
+    .invitation-card.show { display: block; }
+
+    @keyframes cardAppear {
+      0% { opacity: 0; transform: translateY(25px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .title-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .title-tag .line {
+      height: 1.5px;
+      width: 55px;
+      background: linear-gradient(90deg, transparent, #b2978a, transparent);
+    }
+    .engraved-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      font-size: 14px;
+      color: #7a6258;
+      white-space: nowrap;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(42px, 11vw, 74px);
+      text-align: center;
+      color: #2c241e;
+      line-height: 1.15;
+      margin: 12px 0 8px;
+      animation: fadeGlow 2.4s infinite alternate;
+      white-space: nowrap;
+    }
+    @keyframes fadeGlow {
+      0% { text-shadow: 0 0 0px #e6d3c8; }
+      100% { text-shadow: 0 2px 12px rgba(190, 150, 130, 0.3); }
+    }
+    .names-glow {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(46px, 10vw, 82px);
+      text-align: center;
+      margin: 0 0 14px;
+      background: linear-gradient(135deg, #5f4236, #836454);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+    .single-date-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 16px 0 24px;
+    }
+    .date-full {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(30px, 7vw, 54px);
+      color: #4f3427;
+      text-transform: uppercase;
+      animation: gentlePulse 4s infinite;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .date-full i { font-size: 8px; color: #b29484; margin: 0 6px; }
+    @keyframes gentlePulse {
+      0%,100% { text-shadow: 0 0 0px #e1cfc2; }
+      50% { text-shadow: 0 2px 10px rgba(160, 110, 80, 0.2); }
+    }
+    .time-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .time-icon {
+      font-size: 22px;
+      color: #b29484;
+      background: rgba(230, 210, 195, 0.4);
+      width: 46px; height: 46px;
+      border-radius: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .time-text { font-size: 22px; color: #392e28; white-space: nowrap; }
+    .time-text strong { font-size: 32px; margin: 0 4px; font-family: 'Cormorant Garamond',serif; }
+
+    /* invite message - now allowed to wrap elegantly */
+    .invite-message {
+      text-align: center;
+      margin: 22px 0 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 24px;
+      color: #4e3e35;
+      line-height: 1.4;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .invite-message i {
+      font-size: 16px;
+      opacity: 0.6;
+      margin: 0 8px;
+    }
+
+    .venue-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 28px 0;
+    }
+    .venue-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(240, 228, 218, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 14px 32px;
+      border-radius: 120px;
+      border: 1px solid rgba(255, 245, 235, 0.9);
+      box-shadow: 0 8px 18px rgba(160, 120, 90, 0.08);
+      transition: all 0.35s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      animation: floatVenue 5s infinite alternate;
+    }
+    .venue-card:hover { background: #fff7f1; transform: scale(1.02) translateY(-4px); }
+    @keyframes floatVenue {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-6px); }
+    }
+    .venue-icon { font-size: 28px; color: #a77b63; }
+    .venue-name {
+      font-weight: 600;
+      font-size: 22px;
+      font-family: 'Cormorant Garamond',serif;
+      white-space: nowrap;
+    }
+    .venue-address {
+      font-size: 15px;
+      color: #5b4840;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .map-hint { font-size: 13px; color: #9e7f6c; white-space: nowrap; }
+
+    .divider-floral {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 26px 0 16px;
+    }
+    .divider-floral .line-wide {
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(90deg, transparent, #ccb4a4, transparent);
+    }
+    .divider-floral .floral { font-size: 16px; color: #b59580; }
+
+    /* heart animation row */
+    .floating-hearts {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      font-size: 18px;
+      color: #cfaa97;
+      margin-top: 10px;
+    }
+    .floating-hearts i {
+      animation: heartBeatFloat 2.2s infinite;
+      opacity: 0.6;
+    }
+    .floating-hearts i:nth-child(2) { animation-delay: 0.5s; font-size: 22px; }
+    .floating-hearts i:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes heartBeatFloat {
+      0%,100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.4); opacity: 1; color: #c99f89; }
+    }
+
+    .extra-details {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 20px 0 8px;
+      flex-wrap: wrap;
+    }
+    .extra-details span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: #5e4438;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-top: 28px;
+      color: #9e8476;
+      white-space: nowrap;
+    }
+
+    .back-envelope {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .back-btn {
+      background: none;
+      border: 1px solid #ccb6a8;
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: #5f4539;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .back-btn:hover { background: #ede0d6; border-color: #b19686; }
+
+    /* responsive adjustments */
+    @media (max-width: 600px) {
+      .to-from { font-size: 16px; }
+      .stamp { font-size: 11px; padding: 4px 8px; }
+      .preview-names { font-size: 36px; }
+      .click-instruction { font-size: 13px; }
+      h1 { font-size: 36px; }
+      .names-glow { font-size: 40px; }
+      .date-full { font-size: 26px; }
+      .invite-message { font-size: 20px; max-width: 100%; }
+      .footer-note { font-size: 11px; }
+      .venue-name { font-size: 18px; }
+    }
+
+    @media (max-width: 420px) {
+      .to-from { font-size: 14px; }
+      .date-full { font-size: 22px; }
+      .time-text { font-size: 18px; }
+      .invite-message { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- floating background hearts (ambient) -->
+<div class="floating-bg-hearts">
+  <i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i>
+  <i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i>
+</div>
+
+<div class="bg-ornament"><span></span><span></span></div>
+
+<!-- Background Music (soft, autoplay when invitation opens) -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c6c8f3f6cd.mp3?filename=wedding-piano-14464.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope-wrapper" id="envelopeWrapper">
+  <!-- ENVELOPE -->
+  <div class="envelope" id="envelope">
+    <div class="envelope-flap">
+      <div class="flap-content">
+        <span class="to-from"><i class="far fa-envelope"></i> To our beloved</span>
+        <span class="stamp"><i class="fas fa-ring"></i> 08.05.2026</span>
+      </div>
+    </div>
+    <div class="envelope-body">
+      <div class="preview-names">Rohini & Dheeraj</div>
+      <div class="preview-hint">✦ SAVE THE DATE ✦</div>
+      <div class="click-instruction">
+        <i class="fas fa-heart" style="color:#b25e4e;"></i> tap the heart seal to open <i class="fas fa-heart" style="color:#b25e4e;"></i>
+      </div>
+    </div>
+    <div class="heart-seal" id="heartSeal">
+      <i class="fas fa-heart"></i>
+    </div>
+  </div>
+
+  <!-- INVITATION CARD -->
+  <div class="invitation-card" id="invitationCard">
+    <div class="title-tag">
+      <span class="line"></span>
+      <span class="engraved-sub">you are invited</span>
+      <span class="line"></span>
+    </div>
+    <h1>We Are<br>getting Engaged</h1>
+    <div class="names-glow">Rohini & Dheeraj</div>
+
+    <div class="single-date-line">
+      <div class="date-full">FRIDAY <i class="fas fa-circle"></i> 08 MAY 2026</div>
+    </div>
+
+    <div class="time-block">
+      <div class="time-icon"><i class="far fa-clock"></i></div>
+      <div class="time-text"><strong>10</strong> : 00 <strong>AM</strong></div>
+    </div>
+
+    <div class="invite-message">
+      <i class="fas fa-feather-alt"></i> 
+      Invite you to witness the beginning of our new life 
+      <i class="fas fa-feather-alt"></i>
+    </div>
+
+    <div class="venue-wrapper">
+      <a class="venue-card" href="https://www.google.com/maps/search/?api=1&query=IMA+Function+Hall+Madras+Rd+Sankarapuram+Chinna+Chowk+Kadapa+516001" target="_blank" rel="noopener noreferrer">
+        <div class="venue-icon"><i class="fas fa-map-pin"></i></div>
+        <div class="venue-details">
+          <div class="venue-name">IMA Function Hall</div>
+          <div class="venue-address">
+            <span><i class="fas fa-location-dot"></i> Madras Rd, Sankarapuram, Chinna Chowk</span>
+            <span>Kadapa, 516001</span>
+            <span class="map-hint"><i class="fas fa-arrow-up-right-from-square"></i> maps</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="divider-floral">
+      <span class="line-wide"></span>
+      <span class="floral"><i class="fas fa-leaf"></i></span>
+      <span class="line-wide"></span>
+    </div>
+
+    <div class="floating-hearts">
+      <i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i>
+    </div>
+
+    <div class="extra-details">
+      <span><i class="far fa-calendar-check"></i> Friday, 8th May 2026</span>
+      <span><i class="far fa-bell"></i> 10:00 AM</span>
+    </div>
+
+    <div class="footer-note">✦ we can't wait to celebrate with you ✦</div>
+
+    <div class="back-envelope">
+      <button class="back-btn" id="backToEnvelope"><i class="fas fa-arrow-left"></i> back to envelope</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const envelope = document.getElementById('envelope');
+    const invitationCard = document.getElementById('invitationCard');
+    const heartSeal = document.getElementById('heartSeal');
+    const backBtn = document.getElementById('backToEnvelope');
+    const bgMusic = document.getElementById('bgMusic');
+
+    bgMusic.volume = 0.3;
+
+    function openInvitation() {
+      envelope.style.display = 'none';
+      invitationCard.classList.add('show');
+      bgMusic.play().catch(e => console.log("Music autoplay prevented, but we'll try."));
+    }
+
+    function closeInvitation() {
+      invitationCard.classList.remove('show');
+      envelope.style.display = 'block';
+      bgMusic.pause();
+    }
+
+    heartSeal.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openInvitation();
+    });
+
+    envelope.addEventListener('click', function(e) {
+      if (!e.target.closest('.heart-seal')) {
+        openInvitation();
+      }
+    });
+
+    backBtn.addEventListener('click', closeInvitation);
+
+    const venueLink = document.querySelector('.venue-card');
+    if (venueLink) {
+      venueLink.addEventListener('click', function(e) {
+        this.style.transform = 'scale(0.98)';
+        setTimeout(() => this.style.transform = '', 120);
+      });
+    }
+
+    console.log('💖 Rohini & Dheeraj · Engagement · envelope with heart animations');
+  })();
+</script>
+</body>
+</html>
